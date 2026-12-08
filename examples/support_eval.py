@@ -2,7 +2,7 @@
 
     uv run python examples/support_eval.py                    # offline: mockllm + a fake judge
     uv run python examples/support_eval.py --live             # real Drex (NACE_API_KEY)
-    uv run python examples/support_eval.py --live --model drex-v2.0
+    uv run python examples/support_eval.py --live --model drex-latest
 
 The task replays canned assistant answers (`mockllm`), so only the judge is real with
 `--live`. One Drex request per answer asks two questions at once: is the answer grounded in

@@ -5,9 +5,12 @@ framework) that asks [Drex](https://console.nace.ai/docs) decision models from N
 sample's output meets your criteria. Drex answers typed questions and returns
 **probabilities**, so you can choose the pass threshold after the run instead of before it.
 
-- Drex Max reads text, JSON and images. `drex-v2.0` reads text and JSON only.
+- Drex Max reads text, JSON and images. This package treats `drex-v2.0`, `drex-v1.5` and
+  `drex-latest` as text-only (see below).
 - Any other model id that Drex serves is passed through unchanged; there is no closed list.
 - The default model is `drex-max`, which moves to the newest flagship with each Drex release.
+  `drex-max` is now a retired id that Drex answers with `drex-max-v1.2`; for text-only criteria,
+  `model="drex-latest"` is recommended.
   Pin `model=` (or set `NACE_DEFAULT_DECISION_MODEL`) if you need results that never change.
   See the Drex docs for each model's request limits.
 
@@ -45,7 +48,7 @@ def support():
                 ),
                 Criterion.noul("filler", "Is the answer padded with filler?", want=False),
             ],
-            model="drex-max",
+            model="drex-latest",
         ),
     )
 ```
@@ -100,7 +103,9 @@ sample target. Give Drex only what the criteria need, or pass your own
 Images in the user's messages are sent in order, and the input text names each one
 `[Image 1]`, `[Image 2]`, so a criterion can say "Image 1". Images are never dropped: with a
 text-only model (`drex-v2.0`, `drex-v1.5`, `drex-latest`) the scorer raises before sending
-(with `on_error="unscored"` the sample is left unscored instead). Drex never fetches URLs, so
+(with `on_error="unscored"` the sample is left unscored instead). Drex now answers all three
+with `drex-max-v1.2`, but this package still refuses images on them until a release; use
+`model="drex-max"` (a retired id Drex answers with `drex-max-v1.2`) for images. Drex never fetches URLs, so
 remote image URLs are refused; use data URLs or local files. Keep each request within Drex's
 size limit (inline images count, base64 included). For larger images, upload them with
 `nace-sdk` and pass the uploaded file through `images=`.
